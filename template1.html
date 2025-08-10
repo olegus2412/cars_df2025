@@ -1,0 +1,122 @@
+<!DOCTYPE>
+<html>
+<head>
+    <title>{{title}}</title>
+    <style>
+        body {font-family:{{font_family}};margin: 20px;}
+        table {border-collapse:collapse;width:100%;}
+        th,td {border:1px solid #ddd;padding:8px;}
+        th {background-color: #f2f2f2;}
+        .highlight {background:yellow;}
+        .plot-container {
+            margin: 20px 0;
+            padding:15px;
+            background:#f9f9f9;
+            border:1px solid #eee;}
+        .plot-container img {max-width: 100%; height: auto;}
+        .plotly-iframe {width: 100%;height: 600px;border: none;}
+    </style>
+</head>
+<body>
+    <h1>Отчет по dataset от {{date}}</h1>
+    {{table}}
+
+    {% if plots.heatmap %}
+    <div class="plot-container">
+        <h2>Тепловая карта корреляции</h2>
+        <img src="{{plots.heatmap}}" alt="Тепловая карта">
+    </div>
+    {% endif %}
+    {% if plots.histogram %}
+    <div class="plot-container">
+        <h2>Гистограммы</h2>
+        <img src="{{plots.histogram}}" alt="Гистограмма">
+    </div>
+    {% endif %}
+    {% if plots.boxplot %}
+    <div class="plot-container">
+        <h2>Боксплоты</h2>
+        <img src="{{plots.boxplot}}" alt="Боксплоты">
+    </div>
+    {% endif %}
+    {% if plots.violinplot %}
+    <div class="plot-container">
+        <h2>Скрипичные графики</h2>
+        <img src="{{plots.violinplot}}" alt="Скрипичные графики">
+    </div>
+    {% endif %}
+    {% if plots.histogram_plotly %}
+    <div class = "plot-container">
+        <h2>Интерактивная гистограмма (Plotly)</h2>
+        <iframe src = "{{plots.histogram_plotly}}" class = "plotly-iframe"></iframe>
+    </div>
+    {% endif %}
+    {% if plots.scatter_plotly %}
+    <div class = "plot-container">
+        <h2>Интерактивный рассеивающий график (Plotly)</h2>
+        <iframe src = "{{plots.scatter_plotly}}" class = "plotly-iframe"></iframe>
+    </div>
+    {% endif %}
+    {% if plots.pie_plotly %}
+    <div class = "plot-container">
+        <h2>Круговая Интерактивная диаграмма (Plotly)</h2>
+        <iframe src = "{{plots.pie_plotly}}" class = "plotly-iframe"></iframe>
+    </div>
+    {% endif %}
+    {% if plots.dddscatter_plotly %}
+    <div class = "plot-container">
+        <h2>3D Scatter рассеивающая диаграмма (Plotly)</h2>
+        <iframe src = "{{plots.dddscatter_plotly}}" class = "plotly-iframe"></iframe>
+    </div>
+    {% endif %}
+    {% if plots.animation_plotly %}
+    <div class = "plot-container">
+        <h2>Анимация рассеивающая графика (Plotly)</h2>
+        <iframe src = "{{plots.animation_plotly}}" class = "plotly-iframe"></iframe>
+    </div>
+    {% endif %}
+    {%if plots.table_plotly %}
+    <div class = "plot-container">
+        <h2>Интерактивная таблица (Plotly)</h2>
+        <iframe src = "{{plots.table_plotly}}" class = "plotly-iframe"></iframe>
+    </div>
+    {% endif %}
+    {% if plots.lineddd_plotly %}
+    <div class = "plot-container">
+        <h2>Линейный 3d грфик (Plotly)</h2>
+        <iframe src = "{{plots.lineddd_plotly}}" class = "plotly-iframe"></iframe>
+    </div>
+    {% endif %}
+    {% if plots.tube_plotly %}
+    <div class = "plot-container">
+        <h2>Трубка тока (Plotly) </h2>
+        <iframe src = "{{plots.tube_plotly}}" class = "plotly-iframe"></iframe>
+    </div>
+    {% endif %}
+    {% if plots.sunburst_plotly %}
+    <div class = "plot-container">
+        <h2>Sunburst диаграмма</h2>
+        <iframe src = "{{plots.sunburst_plotly}}" class = "plotly-iframe"></iframe>
+    </div>
+    {% endif %}
+    {% if plots.parallel_plotly %}
+    <div class = "plot-container">
+        <h2>Параллельный график (Plotly)</h2>
+        <iframe src = "{{plots.parallel_plotly}}" class = "plotly-iframe"></iframe>
+    </div>
+    {% endif %}
+    {% if plots.treemap_plotly %}
+    <div class = 'plot-container'>
+        <h2>Построение treemap (Plotly)</h2>
+        <iframe src = "{{plots.treemap_plotly}}" class = "plotly-iframe"></iframe>
+    </div>
+    {% endif %}
+    {% if plots.correlation_matrix %}
+    <div class = 'plot-container'>
+        <h2>Матрица корреляции</h2>
+        <iframe src = "{{plots.correlation_matrix}}" class = "plotly-iframe"></iframe>
+    </div>
+    {% endif %}
+
+</body>
+</html>

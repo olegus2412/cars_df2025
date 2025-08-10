@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title }}</title>
+    <style>
+        body { font-family: {{ font_family }}; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; }
+        th { background-color: #f2f2f2; }
+        .highlight { background-color: yellow; }
+    </style>
+</head>
+<body>
+    <h1>Отчет от {{ date }}</h1>
+    {{ table }}
+    
+    {% if comments %}
+    <div class="comments">
+        <h2>Комментарии</h2>
+        <p>{{ comments }}</p>
+    </div>
+    {% endif %}
+</body>
+</html>
